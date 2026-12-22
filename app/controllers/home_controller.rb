@@ -10,7 +10,7 @@ class HomeController < ApplicationController
     Rails.logger.info "Looking up user with UID: #{current_user[:id]}"
 
     # Rails user by uid column
-    user = User.find_by(uid: user_uid)
+    user = User.find_by(id: user_uid)
     Rails.logger.info "Found user: #{user.inspect}"
 
     @notes = user ? Note.where(user_id: user.id) : Note.none

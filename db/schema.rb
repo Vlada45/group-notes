@@ -10,9 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_09_195012) do
-  create_schema "extensions"
-
+ActiveRecord::Schema[8.1].define(version: 2026_03_03_094826) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "extensions.pg_stat_statements"
   enable_extension "extensions.pgcrypto"
@@ -21,18 +19,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_09_195012) do
   enable_extension "pg_catalog.plpgsql"
   enable_extension "vault.supabase_vault"
 
-  create_table "public.note_collaborators", force: :cascade do |t|
+  create_table "note_collaborators", force: :cascade do |t|
     t.boolean "can_edit"
     t.datetime "created_at", null: false
+    t.date "end_date"
     t.bigint "note_id", null: false
     t.datetime "shared_at"
+    t.date "start_date"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["note_id"], name: "index_note_collaborators_on_note_id"
     t.index ["user_id"], name: "index_note_collaborators_on_user_id"
   end
 
-  create_table "public.notes", force: :cascade do |t|
+  create_table "notes", force: :cascade do |t|
     t.string "color", null: false
     t.datetime "created_at", null: false
     t.text "description"
@@ -43,7 +43,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_09_195012) do
     t.index ["user_id"], name: "index_notes_on_user_id"
   end
 
-  create_table "public.users", force: :cascade do |t|
+  create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", null: false
     t.string "uid"
@@ -54,8 +54,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_09_195012) do
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 
-  add_foreign_key "public.note_collaborators", "public.notes"
-  add_foreign_key "public.note_collaborators", "public.users"
-  add_foreign_key "public.notes", "public.users"
-
+  add_foreign_key "note_collaborators", "notes"
+  add_foreign_key "note_collaborators", "users"
+  add_foreign_key "notes", "users"
 end
